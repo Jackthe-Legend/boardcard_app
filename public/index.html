@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برد کار تیم چاپ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- صفحه ورود -->
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="logo-big">ب</div>
+    <h1>برد کار تیم چاپ</h1>
+    <p class="auth-sub">با نام و رمز خود وارد شوید یا ثبت‌نام کنید</p>
+    <div class="tabs">
+      <button id="tabLogin" class="tab active">ورود</button>
+      <button id="tabRegister" class="tab">ثبت‌نام</button>
+    </div>
+    <div class="auth-form">
+      <input id="authName" class="field" type="text" placeholder="نام شما (مثلاً امیر)" autocomplete="username">
+      <input id="authPass" class="field" type="password" placeholder="رمز عبور (حداقل ۴ کاراکتر)" autocomplete="current-password">
+      <div id="authError" class="auth-error hidden"></div>
+      <button id="authSubmit" class="btn primary wide">ورود</button>
+    </div>
+  </div>
+</div>
+
+<!-- اپ اصلی -->
+<div id="appScreen" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">ب</div>
+      <div class="brand-text">
+        <h1>برد کار تیم چاپ</h1>
+        <span id="welcomeName" class="welcome"></span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="جستجو…">
+      </div>
+      <select id="filterUser" class="field slim"></select>
+      <button id="statsBtn" class="btn ghost">وضعیت تیم</button>
+      <button id="logoutBtn" class="btn ghost">خروج</button>
+    </div>
+  </header>
+
+  <main id="board" class="board"></main>
+
+  <!-- پنل وضعیت تیم -->
+  <div id="statsPanel" class="stats-overlay hidden">
+    <div class="stats-modal">
+      <div class="modal-head">
+        <h2>وضعیت تیم</h2>
+        <button class="icon-btn" id="closeStats">✕</button>
+      </div>
+      <div id="statsTable"></div>
+    </div>
+  </div>
+
+  <!-- مودال کارت -->
+  <div id="cardModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">کارت جدید</h2>
+        <button class="icon-btn" id="closeModal">✕</button>
+      </div>
+      <label class="field-label">عنوان کار *</label>
+      <input id="mTitle" type="text" class="field" placeholder="مثلاً تراکت رستوران درسا">
+      <label class="field-label">نام سفارش‌دهنده</label>
+      <input id="mClient" type="text" class="field" placeholder="نام مشتری">
+      <label class="field-label">توضیحات کار</label>
+      <textarea id="mDesc" class="field" rows="3" placeholder="جزئیات سفارش…"></textarea>
+      <div class="grid2">
+        <div>
+          <label class="field-label">اندازه صفحه</label>
+          <input id="mSize" type="text" class="field" placeholder="مثلاً A5 / 21×14.8">
+        </div>
+        <div>
+          <label class="field-label">جنس</label>
+          <input id="mMaterial" type="text" class="field" placeholder="مثلاً گلاسه ۱۳۵ گرم">
+        </div>
+      </div>
+      <label class="field-label">نحوه چاپ</label>
+      <input id="mPrint" type="text" class="field" placeholder="مثلاً یک رو رنگی، لبه‌گیر، سلفک مات" list="printList">
+      <datalist id="printList">
+        <option value="یک رو رنگی"></option>
+        <option value="دو رو رنگی"></option>
+        <option value="سیاه‌وسفید"></option>
+        <option value="سلفک مات"></option>
+        <option value="سلفک براق"></option>
+        <option value="لبه‌گیر"></option>
+        <option value="منگنه"></option>
+      </datalist>
+      <div class="grid2">
+        <div>
+          <label class="field-label">مسئول انجام</label>
+          <select id="mAssignee" class="field"></select>
+        </div>
+        <div>
+          <label class="field-label">سررسید</label>
+          <input id="mDue" type="date" class="field">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="deleteCard" class="btn danger">حذف</button>
+        <div class="foot-gap"></div>
+        <button id="cancelModal" class="btn ghost">انصراف</button>
+        <button id="saveCard" class="btn primary">ذخیره</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
